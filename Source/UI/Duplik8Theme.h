@@ -1,22 +1,23 @@
-#pragma once
+﻿#pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
+#include "AcnaBrandTheme.h"
 
 namespace duplik8::theme
 {
 
 //==============================================================================
 // Charcoal chassis, bone-white type, electric amber, spectral cyan, violet mod.
-inline const juce::Colour background    { 0xff08090b };
-inline const juce::Colour backgroundLow { 0xff050607 };
-inline const juce::Colour panel         { 0xff0e1013 };
-inline const juce::Colour panelDeep     { 0xff0a0c0f };
-inline const juce::Colour panelTop      { 0xff171a1f };
-inline const juce::Colour edge          { 0xff252a31 };
-inline const juce::Colour edgeBright    { 0xff3b424c };
-inline const juce::Colour text          { 0xfff2eee3 };
-inline const juce::Colour muted         { 0xff8d929a };
-inline const juce::Colour faint         { 0xff4c525b };
+inline  juce::Colour background    { 0xff08090b };
+inline  juce::Colour backgroundLow { 0xff050607 };
+inline  juce::Colour panel         { 0xff0e1013 };
+inline  juce::Colour panelDeep     { 0xff0a0c0f };
+inline  juce::Colour panelTop      { 0xff171a1f };
+inline  juce::Colour edge          { 0xff252a31 };
+inline  juce::Colour edgeBright    { 0xff3b424c };
+inline  juce::Colour text          { 0xfff2eee3 };
+inline  juce::Colour muted         { 0xff8d929a };
+inline  juce::Colour faint         { 0xff4c525b };
 
 inline const juce::Colour amber         { 0xffffb020 };
 inline const juce::Colour amberBright   { 0xffffce6a };
@@ -236,4 +237,30 @@ protected:
     juce::Colour accent;
 };
 
+
+inline void refreshBrandPalette()
+{
+    const auto& p = acna::brandtheme::palette();
+    background = p.background;
+    backgroundLow = p.backgroundAlt;
+    panel = p.surface;
+    panelDeep = p.backgroundAlt;
+    panelTop = p.surfaceAlt;
+    edge = p.border;
+    edgeBright = p.borderStrong;
+    text = p.text;
+    muted = p.textMuted;
+    faint = p.textFaint;
+}
+
+inline struct BrandThemeInit
+{
+    BrandThemeInit()
+    {
+        acna::brandtheme::initProduct (acna::brandtheme::Product::Duplik8);
+        refreshBrandPalette();
+        acna::brandtheme::addListener ([] { refreshBrandPalette(); });
+    }
+} brandThemeInit;
 } // namespace duplik8::theme
+

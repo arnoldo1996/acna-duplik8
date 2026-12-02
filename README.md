@@ -183,7 +183,7 @@ Capture length and mode are set in the Capture Matrix strip. In `MIDI` mode the 
 User presets are saved as `.duplik8` files in:
 
 ```
-%APPDATA%\ACNA AUDIO\DUPLIK8\Presets
+Documents\ACNA Audio\DUPLIK8\Presets
 ```
 
 ---

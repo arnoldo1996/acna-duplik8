@@ -1,4 +1,4 @@
-#include "PluginEditor.h"
+﻿#include "PluginEditor.h"
 
 namespace duplik8
 {
@@ -22,6 +22,16 @@ Duplik8AudioProcessorEditor::~Duplik8AudioProcessorEditor()
     setLookAndFeel (nullptr);
 }
 
+bool Duplik8AudioProcessorEditor::keyPressed (const juce::KeyPress& key)
+{
+    if (acna::brandtheme::handleThemeKey (key))
+    {
+        repaint();
+        return true;
+    }
+    return false;
+}
+
 void Duplik8AudioProcessorEditor::paint (juce::Graphics& g)
 {
     g.fillAll (theme::background);
@@ -40,3 +50,4 @@ void Duplik8AudioProcessorEditor::showPanel (int index)
 }
 
 } // namespace duplik8
+

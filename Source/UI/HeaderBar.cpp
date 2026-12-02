@@ -1,5 +1,6 @@
 #include "HeaderBar.h"
 
+#include "AcnaBrand.h"
 #include "Plugin/Parameters.h"
 
 namespace duplik8
@@ -175,12 +176,9 @@ void HeaderBar::showSettingsMenu()
                             }
                             else if (result == 5)
                             {
-                                juce::AlertWindow::showMessageBoxAsync (
-                                    juce::MessageBoxIconType::InfoIcon,
-                                    "ACNA DUPLIK8",
-                                    "Dual-engine resynthesis, eight-slot sustain capture and spectral mutation workstation.\n\n"
-                                    "ACNA AUDIO / VST3 / build " + processor.getBuildVersion()
-                                    + "\nReconstruct the signal. Sustain the fragments. Mutate the spectrum.");
+                                acna::brand::showAbout (this, "ACNA DUPLIK8", processor.getBuildVersion(),
+                                                        "Dual-engine resynthesis, eight-slot sustain capture and spectral mutation workstation.\n"
+                                                        "Reconstruct the signal. Sustain the fragments. Mutate the spectrum.");
                             }
                         });
 }
@@ -248,12 +246,10 @@ void HeaderBar::paint (juce::Graphics& g)
     g.fillRect (0.0f, (float) getHeight() - 2.0f, 160.0f, 1.5f);
 
     auto logo = juce::Rectangle<float> (12.0f, 10.0f, 36.0f, 36.0f);
-    drawLogo (g, logo);
+    acna::brand::drawMark (g, logo, text, amber);
 
     auto textArea = juce::Rectangle<float> (56.0f, 8.0f, 190.0f, 40.0f);
-    g.setFont (mono (7.5f, true));
-    g.setColour (muted);
-    g.drawText ("ACNA AUDIO", textArea.removeFromTop (11.0f), juce::Justification::centredLeft);
+    textArea.removeFromTop (11.0f);
 
     g.setFont (display (23.0f));
     g.setColour (text);

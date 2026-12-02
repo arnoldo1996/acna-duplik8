@@ -19,6 +19,7 @@ public:
 
     void paint (juce::Graphics&) override;
     void resized() override;
+    bool keyPressed (const juce::KeyPress&) override;
 
     void showPanel (int index);
     MainComponent* getMainComponent() const noexcept { return main.get(); }

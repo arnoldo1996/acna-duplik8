@@ -90,12 +90,14 @@ set(DUPLIK8_UI_SOURCES
 # Plugin: VST3 first, plus a standalone host for auditioning.
 # ---------------------------------------------------------------------------
 juce_add_plugin(DUPLIK8
-    COMPANY_NAME "ACNA AUDIO"
+    COMPANY_NAME "ACNA Audio"
     BUNDLE_ID "audio.acna.duplik8"
     PLUGIN_MANUFACTURER_CODE Acna
-    PLUGIN_CODE Dpl8
+    PLUGIN_CODE AcD8
     FORMATS ${DUPLIK8_FORMATS}
     PRODUCT_NAME "ACNA DUPLIK8"
+    PLUGIN_CATEGORY "Instrument"
+    VST3_CATEGORIES "Fx;Instrument"
     DESCRIPTION "Dual-engine resynthesis, eight-slot sustain capture and spectral mutation workstation"
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT TRUE
@@ -103,7 +105,8 @@ juce_add_plugin(DUPLIK8
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD TRUE
-    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Icons/duplik8.png"
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
 )
 
 target_sources(DUPLIK8 PRIVATE

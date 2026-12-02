@@ -116,7 +116,7 @@ Rendered at 1360 × 900 for every panel, plus a 1200 × 820 compact layout check
 dist/ACNA_DUPLIK8_1.0.0_Setup.exe
 ```
 
-The installer writes the VST3 bundle to `{commoncf64}\VST3\ACNA DUPLIK8.vst3`, installs the standalone and documentation under `ACNA AUDIO\DUPLIK8`, and registers an uninstaller. It is unsigned; code signing is required to avoid SmartScreen warnings.
+The installer writes the VST3 bundle to `{commoncf64}\VST3\ACNA DUPLIK8.vst3`, installs the standalone and documentation under `ACNA Audio\DUPLIK8`, and registers an uninstaller. It is unsigned; code signing is required to avoid SmartScreen warnings.
 
 ---
 

@@ -1,6 +1,7 @@
 #include "PluginProcessor.h"
 
 #include "PluginEditor.h"
+#include "AcnaUserPaths.h"
 
 #include <juce_audio_formats/juce_audio_formats.h>
 
@@ -767,10 +768,7 @@ void Duplik8AudioProcessor::loadFactoryProgram (int index)
 //==============================================================================
 juce::File Duplik8AudioProcessor::getUserPresetDirectory()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-        .getChildFile ("ACNA AUDIO")
-        .getChildFile ("DUPLIK8")
-        .getChildFile ("Presets");
+    return acna::userpaths::presets ("DUPLIK8");
 }
 
 juce::Array<juce::File> Duplik8AudioProcessor::getUserPresetFiles() const

@@ -243,7 +243,7 @@ User presets store:
 - the 16 Harmonic Orbit bands
 - the current factory program index
 
-They are written to `%APPDATA%\ACNA AUDIO\DUPLIK8\Presets` as `.duplik8` XML.
+They are written to `Documents\ACNA Audio\DUPLIK8\Presets` as `.duplik8` XML.
 
 The injected sample is **not** embedded in presets or plugin state. Reload it from the SET menu or the Matrix panel.
 
